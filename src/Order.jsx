@@ -85,19 +85,19 @@ export default function Order() {
             </div>
           </div>
           <button type="submit">Add to cart</button>
+        </div>
+        {loading ? (
+          <h1>loading pizza lol</h1>
+        ) : (
           <div className="order-pizza">
-            {loading ? (
-              <h1>loading pizza lol</h1>
-            ) : (
-              <Pizza
-                name={selectedPizza.name}
-                description={selectedPizza.description}
-                image={selectedPizza.image}
-              />
-            )}
+            <Pizza
+              name={selectedPizza.name}
+              description={selectedPizza.description}
+              image={selectedPizza.image}
+            />
             <p>{price}</p>
           </div>
-        </div>
+        )}
       </form>
     </div>
   );

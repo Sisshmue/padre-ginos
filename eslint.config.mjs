@@ -1,3 +1,4 @@
+// @ts-nocheck
 import js from "@eslint/js";
 import globals from "globals";
 import prettier from "eslint-config-prettier";
@@ -29,7 +30,7 @@ export default [
     rules: {
       "react/no-unescaped-entities": "off",
       "react/prop-types": "off",
-    }
+    },
   },
   prettier,
 ];
