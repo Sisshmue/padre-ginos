@@ -5,12 +5,22 @@ import getPastOrders from "../api/getPassOrders";
 import getPastOrder from "../api/getPassOrder";
 import Modal from "../Modal";
 import { priceConverter } from "../useCurrency";
+import ErrorBoundry from "../ErrorBoundries";
 
 export const Route = createLazyFileRoute("/past")({
-  component: PastOrdersRoute,
+  component: ErrorBoundryWrapped,
 });
 
+function ErrorBoundryWrapped() {
+  return (
+    <ErrorBoundry>
+      <PastOrdersRoute />
+    </ErrorBoundry>
+  );
+}
+
 function PastOrdersRoute() {
+  throw new Error("omg lol wtf");
   const [page, setPage] = useState(1);
   const [focusedOrder, setFocusOrder] = useState(null);
   const { isLoading, data } = useQuery({
