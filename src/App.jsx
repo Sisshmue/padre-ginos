@@ -1,16 +1,18 @@
 import { createRoot } from "react-dom/client";
 import { StrictMode } from "react";
-import Order from "./Order";
-import PizzaOfTheDay from "./PizzaOfTheDay";
+import { RouterProvider, createRouter } from "@tanstack/react-router";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { routeTree } from "./routeTree.gen";
+
+const router = createRouter({ routeTree });
+const queryClient = new QueryClient();
 
 const App = () => {
   return (
     <StrictMode>
-      <div>
-        <h1 className="logo">Padre Gino's - Order Now</h1>
-        <Order />
-        <PizzaOfTheDay />
-      </div>
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={router} />
+      </QueryClientProvider>
     </StrictMode>
   );
 };
