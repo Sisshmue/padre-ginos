@@ -20,7 +20,6 @@ function ErrorBoundryWrapped() {
 }
 
 function PastOrdersRoute() {
-  throw new Error("omg lol wtf");
   const [page, setPage] = useState(1);
   const [focusedOrder, setFocusOrder] = useState(null);
   const { isLoading, data } = useQuery({
